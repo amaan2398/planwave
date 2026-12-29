@@ -1,0 +1,40 @@
+{
+  "goal": "A small service that answers questions from a folder of documents",
+  "technique": "walking skeleton, then waves",
+  "spec": "docs/specs/doc-qa.md",
+  "verify": ["python -m pytest -q"],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Shared types",
+      "description": "Create Chunk(id, text, source) and Answer(text, sources) as frozen dataclasses.",
+      "files": ["src/types.py"],
+      "depends_on": [],
+      "done_when": ["Both dataclasses import from src.types"]
+    },
+    {
+      "id": "T2",
+      "title": "Chunker",
+      "description": "chunk(path) -> list[Chunk]. Split on blank lines and keep the source path.",
+      "files": ["src/chunker.py", "tests/test_chunker.py"],
+      "depends_on": ["T1"],
+      "done_when": ["tests/test_chunker.py passes, including an empty file"]
+    },
+    {
+      "id": "T3",
+      "title": "Retriever",
+      "description": "search(query, chunks, k=5) -> list[Chunk]. Return [] when nothing matches.",
+      "files": ["src/retriever.py", "tests/test_retriever.py"],
+      "depends_on": ["T1"],
+      "done_when": ["tests/test_retriever.py passes, including the no-match case"]
+    },
+    {
+      "id": "T4",
+      "title": "Answer endpoint",
+      "description": "POST /ask joins chunker, retriever and model, and returns an Answer with its sources.",
+      "files": ["src/app.py", "tests/test_app.py"],
+      "depends_on": ["T2", "T3"],
+      "done_when": ["tests/test_app.py passes with a fake model"]
+    }
+  ]
+}

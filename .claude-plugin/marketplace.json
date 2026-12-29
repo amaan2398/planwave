@@ -1,0 +1,12 @@
+{
+  "name": "planwave",
+  "description": "Marketplace for the planwave plugin",
+  "owner": { "name": "Amaan", "url": "https://github.com/amaan2398" },
+  "plugins": [
+    {
+      "name": "planwave",
+      "source": "./",
+      "description": "Plan first, review with fresh eyes, then build in parallel waves of agents."
+    }
+  ]
+}

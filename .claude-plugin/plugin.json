@@ -1,0 +1,11 @@
+{
+  "name": "planwave",
+  "displayName": "Planwave",
+  "version": "0.1.0",
+  "description": "Plan first, review with fresh eyes, then build in parallel waves of agents. Picks the planning technique that fits the job.",
+  "author": { "name": "Amaan", "url": "https://github.com/amaan2398" },
+  "homepage": "https://github.com/amaan2398/planwave",
+  "repository": "https://github.com/amaan2398/planwave",
+  "license": "MIT",
+  "keywords": ["planning", "agents", "swarm", "parallel", "workflow", "spec-driven"]
+}
